@@ -1,14 +1,160 @@
-.center-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: 24px;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at top,
+    #1b3b2b 0%,
+    #0d1f18 55%,
+    #07120e 100%
+  );
+  color: #f8fafc;
 }
 
-.header {
-    font-size: 100px;
-    position: absolute;
-    top: 20%;
-    left: 35%;
+:host::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+    radial-gradient(
+      2px 2px at 90px 140px,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(
+      3px 3px at 160px 80px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+  background-size: 200px 200px;
+  animation: snow 12s linear infinite;
+}
+
+@keyframes snow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 200px;
+  }
+}
+
+h1.header {
+  margin: 0;
+  line-height: 1.2;
+  text-align: center;
+  color: #fef08a;
+  text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+}
+
+h1.header::before {
+  content: "🎄 ";
+}
+
+h1.header::after {
+  content: " ✨";
+}
+
+.center-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 36px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.center-container button {
+  padding: 8px 20px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border: 1px solid #facc15;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.center-container button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(250, 204, 21, 0.4);
+}
+
+.center-container a {
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.center-container a:hover {
+  color: #fde047;
+  text-decoration: underline;
+}
+
+mat-paginator {
+  margin-top: 8px;
+  border-radius: 12px;
+  background: rgba(13, 31, 24, 0.75);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  color: #f8fafc;
+
+  --mat-paginator-container-background-color: transparent;
+  --mat-paginator-container-text-color: #f8fafc;
+  --mat-paginator-enabled-icon-color: #fde047;
+  --mat-paginator-disabled-icon-color: rgba(248, 250, 252, 0.3);
+}
+
+:host ::ng-deep .mat-mdc-paginator-container {
+  color: #f8fafc;
+}
+
+:host ::ng-deep .mat-mdc-select-value,
+:host ::ng-deep .mat-mdc-select-arrow {
+  color: #fef08a;
+}
+
+:host ::ng-deep .mdc-notched-outline__leading,
+:host ::ng-deep .mdc-notched-outline__notch,
+:host ::ng-deep .mdc-notched-outline__trailing {
+  border-color: rgba(250, 204, 21, 0.4) !important;
+}
+
+:host
+  ::ng-deep
+  .mat-mdc-paginator-navigation-previous:not([disabled])
+  .mat-mdc-paginator-icon,
+:host
+  ::ng-deep
+  .mat-mdc-paginator-navigation-next:not([disabled])
+  .mat-mdc-paginator-icon {
+  fill: #fde047;
+}
+
+:host
+  ::ng-deep
+  .mat-mdc-paginator-navigation-previous[disabled]
+  .mat-mdc-paginator-icon,
+:host
+  ::ng-deep
+  .mat-mdc-paginator-navigation-next[disabled]
+  .mat-mdc-paginator-icon {
+  fill: rgba(248, 250, 252, 0.25);
 }
